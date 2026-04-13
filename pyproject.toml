@@ -1,0 +1,59 @@
+[build-system]
+requires = ["scikit-build-core", "pybind11", "numpy>=1.20", "delvewheel; sys_platform == 'win32'", "pybind11-stubgen"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mcnpy"
+version = "1.0.0"
+description = "A brief description of what this project does"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    { name = "Aaron Nowack", email = "anowack@sandia.gov" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "igraph",
+    "numpy>=1.20",
+    "matplotlib>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sandialabs/mcnpy"
+Repository = "https://github.com/sandialabs/mcnpy"
+Issues = "https://github.com/sandialabs/mcnpy/-/issues"
+Documentation = "https://github.com/sandialabs/mcnpy#readme"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "mypy",
+]
+
+[project.scripts]
+pgraph_gui = "mcnpy.pgraph_gui:run_gui"
+
+[tool.scikit-build]
+wheel.packages = ["src/mcnpy"]
+sdist.include = ["scripts/generate_stubs.py", "src/mcnpy/*.pyi", "src/mcnpy/py.typed"]
+editable.mode = "inplace"
+cmake.verbose = true
+
+[tool.cibuildwheel.windows]
+before-build = "choco install hdf5 --no-progress"
+repair-wheel-command = "delvewheel repair -w {dest_dir} {wheel}"
